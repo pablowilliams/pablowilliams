@@ -479,6 +479,10 @@ It is your move. The side to play is <!-- BEGIN TURN -->black<!-- END TURN -->.
 <!-- END TOP MOVES -->
 </details>
 
+Prefer something shorter? [**Play tic-tac-toe**](https://github.com/pablowilliams/tictactoe)
+&mdash; 339 positions pre-rendered as anchors, with no server, no workflow and no
+state anywhere. The opponent plays minimax, so a draw is the best result on offer.
+
 <sub>Built on <a href="https://github.com/marcizhu/readme-chess">marcizhu/readme-chess</a>,
 itself inspired by <a href="https://github.com/timburgan">timburgan</a>. Games are
 archived as PGN under <code>games/</code>, so any of them can be replayed in a real board viewer.</sub>
