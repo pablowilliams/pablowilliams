@@ -73,13 +73,6 @@
   <img width="100%" src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/output/github-contribution-grid-snake-dark.svg" alt="Contribution snake" />
 </div>
 
-<div align="center">
-  <img width="100%" src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/gravity.svg" alt="Contributions falling under gravity" />
-  <br/>
-  <sub>The same contributions, detached and dropped. Generated nightly with
-  <a href="https://github.com/flycran/github-gravity">github-gravity</a>.</sub>
-</div>
-
 ---
 
 ## Contributions as a candlestick chart
