@@ -20,10 +20,10 @@
   </a>
   <br/>
   <a href="https://github.com/pablowilliams">
-    <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=22&duration=2800&pause=700&color=70A5FD&width=620&lines=Applied+AI+Engineer+%26+Data+Scientist;Every+figure+computed%2C+checked%2C+reproducible;Systems+that+refuse+to+state+what+they+cannot+prove" alt="Applied AI engineer and data scientist" />
+    <img src="https://readme-typing-svg.demolab.com?font=Space+Grotesk&weight=600&size=22&duration=2800&pause=700&color=70A5FD&width=620&lines=AI+Systems+Engineer+%40+SonderTech;Every+figure+computed%2C+checked%2C+reproducible;Systems+that+refuse+to+state+what+they+cannot+prove" alt="Applied AI engineer and data scientist" />
   </a>
   <br/>
-  <sub><samp>London · Applied AI Engineering Intern at QuantiFire · MSc Business Analytics, UCL · building tools for people who cannot afford a wrong number</samp></sub>
+  <sub><samp>London · AI Systems Engineer at SonderTech · MSc Business Analytics, UCL · building tools for people who cannot afford a wrong number</samp></sub>
 </td>
 </tr>
 </table>
@@ -70,17 +70,22 @@
 
 ```yaml
 name:      Pablo Williams
-role:      Applied AI Engineer & Data Scientist
+role:      AI Systems Engineer
 location:  London, United Kingdom
-now:       Applied AI Engineering Intern, QuantiFire
-before:    Data Analyst, APJ Kapital — PostgreSQL pipelines, Tableau dashboards, equity research
+now:       AI Systems Engineer, SonderTech — Oct 2026 to present
+experience:
+  - Applied AI Engineer, QuantiFire — May to Oct 2026
+  - Data Scientist, APJ Kapital — Sep 2023 to May 2026
+  - Machine Learning Engineer, MDOTM, Milan — May to Oct 2022
 education:
-  - MSc Business Analytics, UCL
-  - BSc Business Analytics with Accounting & Finance, Lancaster
+  - MSc Business Analytics, UCL — 72% average
+  - BSc Business Analytics with Accounting & Finance, Lancaster — 2:1
 focus:
-  - retrieval systems that cite their sources
+  - hybrid retrieval over documents: BM25, RRF, HyDE, GraphRAG
+  - stateful agents that resume from the point of failure
   - evaluation harnesses built before the thing they measure
-  - data quality monitoring that catches drift before a dashboard does
+  - fairness, bias and explainability checks on every build
+languages:  Italian and English (native), Spanish (C1)
 philosophy: >
   An unverified number is worse than no number. If a figure cannot be
   traced to its source, it does not ship.
@@ -235,7 +240,7 @@ philosophy: >
   <img src="https://github-readme-stats.vercel.app/api/pin/?username=pablowilliams&repo=calibration-portfolio&theme=tokyonight&hide_border=true&bg_color=1a1b27&title_color=70a5fd&icon_color=bf91f3" alt="calibration-portfolio" />
 </a>
 
-<p>Tests whether calibrated probabilities trade better than raw model scores, across <b>457 stocks and 82,260 stock-months</b>.</p>
+<p>Tests whether calibrated probabilities trade better than raw model scores. Across <b>457 stocks (2021&ndash;2024)</b> the calibrated model returned <b>68.1% vs 63.4%</b> &mdash; a gap <b>not significant</b> on a paired t-test (p&nbsp;=&nbsp;0.29).</p>
 
 <p>
   <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" alt="scikit-learn" />
@@ -312,6 +317,19 @@ philosophy: >
 <img src="https://img.shields.io/badge/Tableau-E97627?style=for-the-badge&logo=tableau&logoColor=white" alt="Tableau" />
 <img src="https://img.shields.io/badge/Power_BI-F2C811?style=for-the-badge&logo=powerbi&logoColor=black" alt="Power BI" />
 
+#### Cloud & Orchestration
+
+<img src="https://skillicons.dev/icons?i=azure,aws,gcp,kubernetes,terraform&theme=dark" alt="Cloud" />
+
+<br/>
+
+<img src="https://img.shields.io/badge/Azure_AI_Foundry-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white" alt="Azure AI Foundry" />
+<img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes" />
+<img src="https://img.shields.io/badge/Terraform-7B42BC?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform" />
+<img src="https://img.shields.io/badge/Temporal-000000?style=for-the-badge&logo=temporal&logoColor=white" alt="Temporal" />
+<img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangGraph" />
+<img src="https://img.shields.io/badge/Airflow-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white" alt="Airflow" />
+
 #### Build & Ship
 
 <img src="https://skillicons.dev/icons?i=fastapi,react,docker,git,githubactions&theme=dark" alt="Build and ship" />
@@ -380,18 +398,18 @@ philosophy: >
 
 **Working on**
 
-- An investor-relations assistant at QuantiFire that refuses to state unverified numbers
-- Retrieval evaluation: measuring what a pipeline actually retrieved, not what it claims
-- Data quality guards that reject bad input at the seam
+- An assessment engine at SonderTech running **68 checks** across a client's system, on Azure AI Foundry
+- Stateful LangGraph agents under Temporal, so a long run resumes rather than restarts
+- A continuous golden-set and adversarial loop tracking accuracy, faithfulness and drift
 
 </td>
 <td width="50%" valign="top">
 
-**Learning**
+**Working with**
 
-- Azure and Kubernetes for deploying the above properly
-- Fairness testing on models that inform real decisions
-- OCR for documents that were never meant to be machine-read
+- Azure AI Foundry, AI Search, pgvector · AWS · GCP
+- Kubernetes and Terraform, across all three
+- Document Intelligence and OCR for documents never meant to be machine-read
 
 </td>
 </tr>
