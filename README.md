@@ -75,18 +75,6 @@
 
 ---
 
-## Contributions as a candlestick chart
-
-<div align="center">
-  <img width="100%" src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/chart-year.svg" alt="Contributions as a candlestick chart, by year" />
-  <br/>
-  <sub>Open, high, low and close over a year of commits. Built with
-  <a href="https://github.com/starlash7/github-candles">github-candles</a>.
-  There is also <code>chart-month.svg</code> and <code>chart-daily.svg</code>.</sub>
-</div>
-
----
-
 ## About
 
 ```yaml
