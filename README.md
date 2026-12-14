@@ -1,4 +1,9 @@
 <!--
+  WARNING: this file must never contain a literal curly brace (opening or
+  closing) outside the chess
+  markers. main.py (the chess bot) runs str.format() over the whole README,
+  and a stray brace crashes it on the next move anyone plays.
+
   pablowilliams/pablowilliams — profile README
   Palette: bg 1a1b27 · blue 70a5fd · purple bf91f3 · cyan 00f0ff (Tokyo Night)
   Every figure below is copied from the project's own README, not retyped from
@@ -34,6 +39,8 @@
   <img src="https://img.shields.io/github/followers/pablowilliams?label=Followers&style=for-the-badge&color=70a5fd&labelColor=1a1b27" alt="Followers" />
   &nbsp;
   <img src="https://img.shields.io/github/stars/pablowilliams?label=Stars&style=for-the-badge&color=70a5fd&labelColor=1a1b27" alt="Stars" />
+  &nbsp;
+  <img src="https://custom-icon-badges.demolab.com/badge/dynamic/json?logo=star&color=bf91f3&labelColor=1a1b27&label=Total%20stars&style=for-the-badge&query=%24.stars&url=https://api.github-star-counter.workers.dev/user/pablowilliams" alt="Total stars across all repositories" />
 </div>
 
 <div align="center">
@@ -54,6 +61,8 @@
     &nbsp;·&nbsp;
     <a href="#analytics">Analytics</a>
     &nbsp;·&nbsp;
+    <a href="#play-me">Play me</a>
+    &nbsp;·&nbsp;
     <a href="#now">Now</a>
     &nbsp;·&nbsp;
     <a href="#contact">Contact</a>
@@ -62,6 +71,25 @@
 
 <div align="center">
   <img width="100%" src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/output/github-contribution-grid-snake-dark.svg" alt="Contribution snake" />
+</div>
+
+<div align="center">
+  <img width="100%" src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/gravity.svg" alt="Contributions falling under gravity" />
+  <br/>
+  <sub>The same contributions, detached and dropped. Generated nightly with
+  <a href="https://github.com/flycran/github-gravity">github-gravity</a>.</sub>
+</div>
+
+---
+
+## Contributions as a candlestick chart
+
+<div align="center">
+  <img width="100%" src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/chart-year.svg" alt="Contributions as a candlestick chart, by year" />
+  <br/>
+  <sub>Open, high, low and close over a year of commits. Built with
+  <a href="https://github.com/starlash7/github-candles">github-candles</a>.
+  There is also <code>chart-month.svg</code> and <code>chart-daily.svg</code>.</sub>
 </div>
 
 ---
@@ -387,6 +415,62 @@ philosophy: >
   <img src="https://github-readme-activity-graph.vercel.app/graph?username=pablowilliams&theme=tokyo-night&hide_border=true&bg_color=1a1b27&color=70a5fd&line=bf91f3&point=ffffff&area=true&area_color=bf91f30a" alt="Activity graph" />
 </div>
 -->
+
+---
+
+## Play me
+
+Anyone can play. Click a move, submit the issue it pre-fills, and a workflow
+plays it and redraws the board below. No account setup, no server, and whoever
+is passing can take the next turn.
+
+It is your move. The side to play is <!-- BEGIN TURN -->?<!-- END TURN -->.
+
+<!-- BEGIN CHESS BOARD -->
+(the board appears here once the first game starts)
+<!-- END CHESS BOARD -->
+
+**Pick a move from the table below**
+<!-- BEGIN MOVES LIST -->
+(the legal moves appear here once the first game starts)
+<!-- END MOVES LIST -->
+
+<details>
+  <summary>Last 5 moves in this game</summary>
+<!-- BEGIN LAST MOVES -->
+(no moves yet)
+<!-- END LAST MOVES -->
+</details>
+
+<details>
+  <summary>Most moves played, across every game</summary>
+<!-- BEGIN TOP MOVES -->
+(no games finished yet)
+<!-- END TOP MOVES -->
+</details>
+
+<sub>Built on <a href="https://github.com/marcizhu/readme-chess">marcizhu/readme-chess</a>,
+itself inspired by <a href="https://github.com/timburgan">timburgan</a>. Games are
+archived as PGN under <code>games/</code>, so any of them can be replayed in a real board viewer.</sub>
+
+---
+
+## Recent work
+
+<!-- RECENT WORK:BEGIN -->
+
+| Project | What it does | Last touched |
+|---|---|---|
+| [pablowilliams.github.io](https://github.com/pablowilliams/pablowilliams.github.io) | Accessible static portfolio for applied AI, data products and quantitative research. | today |
+| [RealEstateTerminal](https://github.com/pablowilliams/RealEstateTerminal) | Blockbook: an inspectable housing feasibility studio with amortisation, equity-adjusted rent comparisons and… | today |
+| [DeepSeaCensusTerminal](https://github.com/pablowilliams/DeepSeaCensusTerminal) | An inspectable workbench for Chao1 sensitivity and synthetic deep-sea richness scenarios. | today |
+| [GravitationalWaveTerminal](https://github.com/pablowilliams/GravitationalWaveTerminal) | A reproducible workbench for synthetic compact-binary posterior scenarios and uncertainty analysis. | today |
+| [HealthMetricsTerminal](https://github.com/pablowilliams/HealthMetricsTerminal) | Recovery Baseline Lab: deterministic synthetic health-scenario modelling with reproducible evidence and expli… | today |
+| [StartupValuationTerminal](https://github.com/pablowilliams/StartupValuationTerminal) | Terminal-style Monte Carlo dashboard for a venture portfolio with burn/runway modeling, dilution simulations,… | today |
+
+<sub>Rebuilt from the GitHub API on 14 December 2026.</sub>
+
+<!-- RECENT WORK:END -->
 
 ---
 
