@@ -484,11 +484,11 @@ archived as PGN under <code>games/</code>, so any of them can be replayed in a r
 | [GravitationalWaveTerminal](https://github.com/pablowilliams/GravitationalWaveTerminal) | A reproducible workbench for synthetic compact-binary posterior scenarios and uncertainty analysis. | today |
 | [HealthMetricsTerminal](https://github.com/pablowilliams/HealthMetricsTerminal) | Recovery Baseline Lab: deterministic synthetic health-scenario modelling with reproducible evidence and expli… | today |
 | [StartupValuationTerminal](https://github.com/pablowilliams/StartupValuationTerminal) | Terminal-style Monte Carlo dashboard for a venture portfolio with burn/runway modeling, dilution simulations,… | today |
+| [SentimentTradingView](https://github.com/pablowilliams/SentimentTradingView) | Terminal-style Monte Carlo portfolio dashboard for TradingView-starred stocks — multi-strategy BUY/SELL/UNSUR… | today |
 | [RealEstateTerminal](https://github.com/pablowilliams/RealEstateTerminal) | Blockbook: an inspectable housing feasibility studio with amortisation, equity-adjusted rent comparisons and… | today |
 | [DeepSeaCensusTerminal](https://github.com/pablowilliams/DeepSeaCensusTerminal) | An inspectable workbench for Chao1 sensitivity and synthetic deep-sea richness scenarios. | today |
-| [SentimentTradingView](https://github.com/pablowilliams/SentimentTradingView) | Terminal-style Monte Carlo portfolio dashboard for TradingView-starred stocks — multi-strategy BUY/SELL/UNSUR… | 2 days ago |
 
-<sub>Rebuilt from the GitHub API on 21 December 2026.</sub>
+<sub>Rebuilt from the GitHub API on 22 December 2026.</sub>
 
 <!-- RECENT WORK:END -->
 
