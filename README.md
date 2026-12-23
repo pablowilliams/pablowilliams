@@ -479,12 +479,12 @@ It is your move. You are red; pick a column above and the bot answers in yellow.
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
 | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
-| ⚫ | ⚫ | 🟡 | ⚫ | ⚫ | ⚫ | ⚫ |
+| ⚫ | ⚫ | 🟡 | 🟡 | ⚫ | ⚫ | ⚫ |
 | ⚫ | ⚫ | 🔴 | 🟡 | ⚫ | ⚫ | ⚫ |
-| ⚫ | ⚫ | 🔴 | 🟡 | ⚫ | ⚫ | ⚫ |
+| ⚫ | 🔴 | 🔴 | 🟡 | ⚫ | ⚫ | ⚫ |
 | 🟡 | 🔴 | 🔴 | 🔴 | 🟡 | ⚫ | ⚫ |
 
-Moves so far, by column: 4, 4, 3, 5, 2, 1, 3, 4, 3, 3.
+Moves so far, by column: 4, 4, 3, 5, 2, 1, 3, 4, 3, 3, 2, 4.
 
 <!-- CONNECT FOUR:END -->
 
