@@ -1,0 +1,64 @@
+# Anyone on the internet opens an issue titled "Connect Four: Column 4" and
+# this plays it, answers in yellow and redraws the board in the README.
+#
+# NOTE: main.py (the chess bot) runs str.format() over the WHOLE README, so
+# nothing written here may put a literal curly brace into the file. play.py
+# refuses to write one, and connect4/test_connect4.py holds the renderer to
+# the same rule.
+name: Connect Four
+
+on:
+  issues:
+    types: [opened]
+
+# Shares a queue with every other workflow that commits to main, so two of
+# them can never push over each other.
+concurrency:
+  group: profile-main-push
+  cancel-in-progress: false
+
+jobs:
+  move:
+    permissions:
+      issues: write
+      contents: write
+    runs-on: ubuntu-latest
+    if: startsWith(github.event.issue.title, 'Connect Four:')
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # The three correctness properties are checked before the bot is allowed
+      # to touch a live game, not only on push.
+      - name: Test the engine and the bot
+        working-directory: connect4
+        run: python3 -m unittest test_connect4 -v
+
+      - name: Play the move
+        working-directory: connect4
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 play.py
+
+      - name: Commit and push
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          git config --global user.name  "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          git add .
+          git diff --staged --quiet && exit 0
+          git commit -m "${ISSUE_TITLE} by ${ISSUE_AUTHOR}"
+          for i in 1 2 3; do
+            git push && exit 0
+            git pull --rebase --autostash origin main
+          done
+          exit 1

@@ -465,6 +465,33 @@ It is your move. The side to play is <!-- BEGIN TURN -->white<!-- END TURN -->.
 <!-- END TOP MOVES -->
 </details>
 
+### Connect Four
+
+Same idea, shorter game. Click a column number, submit the issue it
+pre-fills, and the bot answers in yellow. It searches eight plies with
+alpha-beta, so it will take a win and block one, and it is written in the
+standard library with no dependencies at all.
+<!-- CONNECT FOUR:BEGIN -->
+
+No game running. You are red, and red goes first: pick a column to start.
+
+| [1](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+1&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [2](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+2&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [3](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+3&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [4](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+4&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [5](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+5&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [6](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+6&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [7](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+7&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
+| ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
+| ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
+| ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
+| ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
+| ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
+
+No moves yet.
+
+[Start a new game](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+New+game&body=Just+submit+this+issue+to+clear+the+board.)
+
+<!-- CONNECT FOUR:END -->
+
+<sub>Engine, bot and renderer live in <code>connect4/</code>, behind 36 tests that run on every push. The three that matter check that the bot never plays an illegal move, always takes a win, and always blocks one.</sub>
+
 Prefer something shorter? [**Play tic-tac-toe**](https://github.com/pablowilliams/tictactoe)
 &mdash; 339 positions pre-rendered as anchors, with no server, no workflow and no
 state anywhere. The opponent plays minimax, so a draw is the best result on offer.

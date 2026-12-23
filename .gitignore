@@ -1,4 +1,2 @@
-# The chess bot runs from the repository root in CI, so Python would
-# otherwise commit its bytecode cache on every move.
 __pycache__/
-*.py[cod]
+*.pyc

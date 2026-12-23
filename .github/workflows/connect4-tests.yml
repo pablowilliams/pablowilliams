@@ -1,0 +1,37 @@
+# The harness runs on every push, so a change to the engine or the bot cannot
+# reach a live game without the three correctness properties still holding.
+name: Connect Four tests
+
+on:
+  push:
+    paths:
+      - "connect4/**"
+      - ".github/workflows/connect4-tests.yml"
+  pull_request:
+    paths:
+      - "connect4/**"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run the tests
+        working-directory: connect4
+        run: python3 -m unittest test_connect4 -v
+
+      - name: Check the README carries no curly brace
+        run: |
+          # The chess bot runs str.format() over the whole README. One stray
+          # brace crashes it on the next move anyone plays.
+          if grep -qF '{' README.md || grep -qF '}' README.md; then
+            echo "README.md contains a literal curly brace, which breaks main.py"
+            exit 1
+          fi
+          echo "README.md is clean."
