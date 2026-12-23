@@ -12,8 +12,10 @@ correctness. Run with: python3 -m unittest discover -s connect4
 """
 
 import random
+import types
 import unittest
 
+import baseline
 import engine
 import state
 from bot import choose_move
@@ -349,6 +351,154 @@ class TestRender(unittest.TestCase):
 
     def test_status_invites_a_move_while_the_game_runs(self):
         self.assertIn("your move", status_line([3, 3]).lower())
+
+
+class TestThreatPrimitives(unittest.TestCase):
+    """engine.winning_squares is the whole evaluation, so it is checked against
+    a brute-force reference rather than trusted. A subtle shift error there
+    would quietly weaken the bot instead of crashing it."""
+
+    @staticmethod
+    def reference(position, mask):
+        out = 0
+        for col in range(engine.WIDTH):
+            for row in range(engine.HEIGHT):
+                bit = 1 << (col * 7 + row)
+                if mask & bit:
+                    continue
+                if engine.is_alignment(position | bit):
+                    out |= bit
+        return out
+
+    def test_matches_brute_force_on_many_positions(self):
+        rng = random.Random(1)
+        checked = 0
+        for _ in range(400):
+            pos = engine.replay([])
+            seq = []
+            for _ in range(rng.randint(0, 30)):
+                if pos.is_over():
+                    break
+                col = rng.choice(pos.playable_columns())
+                seq.append(col)
+                pos = engine.replay(seq)
+            mine, theirs = pos.current, pos.current ^ pos.mask
+            if engine.is_alignment(mine) or engine.is_alignment(theirs):
+                # A decided game: the reference marks every empty square,
+                # because the four is already on the board.
+                continue
+            for who in (mine, theirs):
+                checked += 1
+                self.assertEqual(
+                    engine.winning_squares(who, pos.mask),
+                    self.reference(who, pos.mask),
+                )
+        self.assertGreater(checked, 200, "too few positions actually compared")
+
+    def test_possible_agrees_with_playable_columns(self):
+        for seq in ([], [3], [3, 3, 3, 3, 3, 3], [0, 1, 2, 3, 4, 5, 6]):
+            pos = engine.replay(seq)
+            expected = 0
+            for col in pos.playable_columns():
+                height = sum(1 for c in seq if c == col)
+                expected |= 1 << (col * 7 + height)
+            self.assertEqual(engine.possible(pos.mask), expected)
+
+    def test_no_winning_square_on_an_empty_board(self):
+        self.assertEqual(engine.winning_squares(0, 0), 0)
+
+
+class TestBotAvoidsBlunders(unittest.TestCase):
+    def test_it_never_hands_the_opponent_an_immediate_win(self):
+        """Playing beneath a square the opponent wins on loses on the spot.
+
+        Rather than draw one board, this hunts for real positions where the
+        trap exists: the side to move has no win of its own, is under no
+        immediate threat, and yet at least one legal move would give the
+        opponent a win next turn. The bot must avoid every such move.
+        """
+        rng = random.Random(17)
+        tested = 0
+        for _ in range(3000):
+            if tested >= 25:
+                break
+            pos = engine.replay([])
+            seq = []
+            for _ in range(rng.randint(6, 24)):
+                if pos.is_over():
+                    break
+                col = rng.choice(pos.playable_columns())
+                seq.append(col)
+                pos = engine.replay(seq)
+            if pos.is_over():
+                continue
+            # No win available to us, and nothing to block right now.
+            if any(pos.is_winning_move(c) for c in pos.playable_columns()):
+                continue
+            mirror = pos.copy()
+            mirror.current ^= mirror.mask
+            if any(mirror.is_winning_move(c) for c in pos.playable_columns()):
+                continue
+            # Which of our moves would hand the opponent a win?
+            losing = []
+            for col in pos.playable_columns():
+                after = engine.replay(seq + [col])
+                if any(after.is_winning_move(d) for d in after.playable_columns()):
+                    losing.append(col)
+            if not losing or len(losing) == len(pos.playable_columns()):
+                continue  # nothing to avoid, or nothing safe to pick
+            tested += 1
+            chosen = choose_move(seq, depth=6)
+            self.assertNotIn(
+                chosen,
+                losing,
+                "bot played %s from %s, handing the opponent a win" % (chosen, seq),
+            )
+        self.assertGreaterEqual(tested, 10, "too few trap positions found to be meaningful")
+
+    def test_it_answers_within_its_budget(self):
+        """The move runs inside a job someone is waiting on."""
+        import time as _time
+
+        start = _time.monotonic()
+        choose_move([3, 3, 2, 4, 1, 0], budget=0.5)
+        self.assertLess(_time.monotonic() - start, 2.0)
+
+    def test_a_fixed_depth_search_is_deterministic(self):
+        """The tests and the strength harness depend on this."""
+        seq = [3, 3, 2, 4]
+        self.assertEqual(
+            [choose_move(seq, depth=6) for _ in range(3)],
+            [choose_move(seq, depth=6)] * 3,
+        )
+
+
+class TestStrengthDoesNotRegress(unittest.TestCase):
+    """A floor under the bot's playing strength.
+
+    strength.py is the real measurement and takes minutes; this is the cheap
+    version that runs on every push, so a change that quietly makes the bot
+    worse cannot reach a live game. Both engines search the same depth here,
+    which compares the algorithm rather than the clock.
+    """
+
+    def test_it_beats_the_frozen_bot_at_equal_depth(self):
+        import strength
+
+        fixed_new = types.ModuleType("new")
+        fixed_new.choose_move = lambda seq, depth=6: choose_move(seq, depth=6)
+        fixed_old = types.ModuleType("old")
+        fixed_old.choose_move = lambda seq, depth=6: baseline.choose_move(seq, depth=6)
+
+        saved = strength.bot, strength.baseline
+        strength.bot, strength.baseline = fixed_new, fixed_old
+        try:
+            score = strength.run(pairs=5, plies=6)
+        finally:
+            strength.bot, strength.baseline = saved
+        self.assertGreaterEqual(
+            score, 0.6, "the bot no longer clearly beats the frozen benchmark"
+        )
 
 
 if __name__ == "__main__":

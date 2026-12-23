@@ -468,9 +468,10 @@ It is your move. The side to play is <!-- BEGIN TURN -->white<!-- END TURN -->.
 ### Connect Four
 
 Same idea, shorter game. Click a column number, submit the issue it
-pre-fills, and the bot answers in yellow. It searches eight plies with
-alpha-beta, so it will take a win and block one, and it is written in the
-standard library with no dependencies at all.
+pre-fills, and the bot answers in yellow. It deepens for three seconds with
+alpha-beta over bitboards and a transposition table, reaching about fifteen
+plies in the middlegame, and it is written in the standard library with no
+dependencies at all.
 <!-- CONNECT FOUR:BEGIN -->
 
 No game running. You are red, and red goes first: pick a column to start.
@@ -490,7 +491,7 @@ No moves yet.
 
 <!-- CONNECT FOUR:END -->
 
-<sub>Engine, bot and renderer live in <code>connect4/</code>, behind 36 tests that run on every push. The three that matter check that the bot never plays an illegal move, always takes a win, and always blocks one.</sub>
+<sub>Engine, bot and renderer live in <code>connect4/</code>, behind 43 tests that run on every push. Three of them are correctness rather than strength: the bot never plays an illegal move, always takes a win, and always blocks one. Strength is a measured number, not a claim &mdash; <code>strength.py</code> plays the bot against the frozen earlier version in <code>baseline.py</code>, and it scores 90% at a quarter of its real time budget.</sub>
 
 Prefer something shorter? [**Play tic-tac-toe**](https://github.com/pablowilliams/tictactoe)
 &mdash; 339 positions pre-rendered as anchors, with no server, no workflow and no

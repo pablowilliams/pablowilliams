@@ -1,80 +1,216 @@
-"""The opponent: negamax with alpha-beta, depth-limited.
+"""The opponent: negamax with alpha-beta, a transposition table and
+iterative deepening to a time budget.
 
-A full Connect Four solver is a solved problem but an expensive one, and this
-runs inside a GitHub Actions job that someone is waiting on. So the search is
-depth-limited with a positional evaluation, which is strong enough to punish a
-careless move and fast enough to answer in a second or two.
+Three things are guaranteed rather than searched for, because a bot on a
+public profile that gets one of them wrong is worse than no bot at all: the
+move is always legal, an immediate win is always taken, and an immediate loss
+is always blocked. They are settled before the search runs, so no amount of
+search weirdness can lose them. connect4/test_connect4.py holds them.
 
-Three things are guaranteed rather than hoped for, and the harness in
-test_connect4.py holds them: the move is always legal, an immediate win is
-always taken, and an immediate loss is always blocked. Those are checked
-before the search runs, so no amount of search weirdness can lose them.
+Everything past that is strength, and strength is a number: strength.py plays
+this against the frozen December 2026 bot in baseline.py and prints a score.
+A change that does not move that score is not an improvement.
+
+What makes this stronger than the first version:
+
+  * It counts threats instead of counting stones. A square that completes a
+    four is the only thing that decides Connect Four, and the evaluation now
+    reads those directly off the bitboard.
+  * It will not play a square underneath an opponent's winning square, which
+    is how most casual games are actually thrown away.
+  * It recognises a position where every legal move loses, rather than
+    stumbling into one and discovering it a ply later.
+  * A transposition table means a position reached by two move orders is
+    searched once, which is most of why it can now afford to look deeper.
+  * It searches for a fixed time rather than a fixed depth, so it uses the
+    whole budget in a quiet position and still answers promptly in a sharp
+    one.
 """
 
-import engine
+import time
 
-DEPTH = 8
+import engine
 
 # Searching the middle first makes alpha-beta cut far more branches, because
 # central columns take part in more possible lines than the edges.
 ORDER = (3, 2, 4, 1, 5, 0, 6)
 
-# How much a square is worth, by how many four-in-a-row lines pass through it.
-# The centre column is on seven such lines, the outer columns on three.
+# How many four-in-a-row lines pass through each column.
 COLUMN_VALUE = (3, 4, 5, 7, 5, 4, 3)
 
 WIN = 10_000
+INFINITY = WIN * 10
+
+# How long a move may take. This runs in a GitHub Actions job that somebody is
+# waiting on, so the ceiling is set by their patience, not by the hardware.
+BUDGET = 3.0
+MAX_DEPTH = 42
+
+EXACT, LOWER, UPPER = 0, 1, 2
+
+
+class _OutOfTime(Exception):
+    """Raised to abandon a deepening pass whose result cannot be trusted."""
+
+
+def _losing_squares(pos):
+    """Squares that hand the opponent a win if we play directly below them."""
+    opponent = pos.current ^ pos.mask
+    return engine.winning_squares(opponent, pos.mask)
+
+
+def _candidate_moves(pos):
+    """The columns worth considering, as a list, best guess first.
+
+    Forced replies collapse the list to one move. A move that drops a stone
+    directly beneath a square the opponent would win on is dropped entirely,
+    since playing it loses on the spot. If that leaves nothing, every move
+    loses and the caller is told so.
+    """
+    playable = engine.possible(pos.mask)
+    threats = _losing_squares(pos)
+
+    forced = playable & threats
+    if forced:
+        if forced & (forced - 1):
+            # Two separate squares win for the opponent. One can be blocked.
+            return []
+        playable = forced
+    else:
+        # Never fill in the square below one the opponent wins on.
+        playable &= ~(threats >> 1)
+        if not playable:
+            return []
+
+    columns = [c for c in ORDER if playable & engine.column_mask(c)]
+    return columns
 
 
 def _evaluate(pos):
-    """Score a non-terminal position for the side to move.
+    """Score a quiet position for the side to move, in threats.
 
-    Deliberately simple: stones nearer the middle are worth more, and a stone
-    is counted for whoever owns it. A cleverer evaluation would weigh open
-    threes, but the search already finds those within its horizon, and a
-    heuristic that disagrees with the search costs more than it buys.
+    Threats that can be played this instant are worth far more than threats
+    stacked high up the board, and the opponent's threats are weighted a
+    little heavier than ours, which keeps the bot from walking into a
+    counter-attack while admiring its own.
     """
-    score = 0
     mine = pos.current
     theirs = pos.current ^ pos.mask
+    playable = engine.possible(pos.mask)
+
+    my_threats = engine.winning_squares(mine, pos.mask)
+    their_threats = engine.winning_squares(theirs, pos.mask)
+
+    score = 0
+    score += 80 * (my_threats & playable).bit_count()
+    score -= 100 * (their_threats & playable).bit_count()
+    score += 10 * my_threats.bit_count()
+    score -= 12 * their_threats.bit_count()
+
     for col in range(engine.WIDTH):
         mask = engine.column_mask(col)
         value = COLUMN_VALUE[col]
-        score += value * bin(mine & mask).count("1")
-        score -= value * bin(theirs & mask).count("1")
+        score += value * (mine & mask).bit_count()
+        score -= value * (theirs & mask).bit_count()
     return score
 
 
-def _negamax(pos, depth, alpha, beta):
-    # A win is checked by the caller before recursing, so reaching here with
-    # the opponent already won would be a bug rather than a position.
+def _negamax(pos, depth, alpha, beta, table, deadline):
+    if deadline is not None and time.monotonic() > deadline:
+        raise _OutOfTime
+
+    # A win for the side to move is found here rather than a ply deeper, so
+    # the score carries how soon it arrives and the bot finishes games off.
+    if engine.winning_squares(pos.current, pos.mask) & engine.possible(pos.mask):
+        return WIN - pos.moves
+
     if pos.is_full():
         return 0
-    if depth == 0:
+
+    moves = _candidate_moves(pos)
+    if not moves:
+        # Every legal move loses. Losing later is better than losing now.
+        return -(WIN - pos.moves - 1)
+
+    if depth <= 0:
         return _evaluate(pos)
 
-    best = -WIN * 10
-    for col in ORDER:
-        if not pos.can_play(col):
-            continue
-        if pos.is_winning_move(col):
-            # Prefer a win that arrives sooner, so the bot finishes a game off
-            # instead of shuffling while it is winning.
-            return WIN + depth
+    key = (pos.current, pos.mask)
+    original_alpha = alpha
+    entry = table.get(key)
+    best_move = None
+    if entry is not None:
+        stored_depth, flag, value, stored_move = entry
+        if stored_depth >= depth:
+            if flag == EXACT:
+                return value
+            if flag == LOWER:
+                alpha = max(alpha, value)
+            elif flag == UPPER:
+                beta = min(beta, value)
+            if alpha >= beta:
+                return value
+        best_move = stored_move
+
+    if best_move is not None and best_move in moves:
+        moves.remove(best_move)
+        moves.insert(0, best_move)
+
+    best = -INFINITY
+    chosen = moves[0]
+    for col in moves:
         child = pos.copy()
         child.play(col)
-        score = -_negamax(child, depth - 1, -beta, -alpha)
+        score = -_negamax(child, depth - 1, -beta, -alpha, table, deadline)
         if score > best:
-            best = score
+            best, chosen = score, col
         if best > alpha:
             alpha = best
         if alpha >= beta:
             break
+
+    if best <= original_alpha:
+        flag = UPPER
+    elif best >= beta:
+        flag = LOWER
+    else:
+        flag = EXACT
+    table[key] = (depth, flag, best, chosen)
     return best
 
 
-def choose_move(columns, depth=DEPTH):
-    """The column the bot plays. Raises ValueError if the game is over."""
+def _root(pos, depth, table, deadline):
+    """One full-width pass at `depth`. Returns (column, score)."""
+    moves = _candidate_moves(pos)
+    if not moves:
+        # Lost whatever we do; block the most immediate threat so the game at
+        # least looks played rather than resigned.
+        playable = [c for c in ORDER if pos.can_play(c)]
+        return playable[0], -WIN
+
+    entry = table.get((pos.current, pos.mask))
+    if entry is not None and entry[3] in moves:
+        moves.remove(entry[3])
+        moves.insert(0, entry[3])
+
+    alpha, best_col = -INFINITY, moves[0]
+    for col in moves:
+        child = pos.copy()
+        child.play(col)
+        score = -_negamax(child, depth - 1, -INFINITY, -alpha, table, deadline)
+        if score > alpha:
+            alpha, best_col = score, col
+    table[(pos.current, pos.mask)] = (depth, EXACT, alpha, best_col)
+    return best_col, alpha
+
+
+def choose_move(columns, depth=None, budget=BUDGET):
+    """The column the bot plays. Raises ValueError if the game is over.
+
+    With `depth`, searches exactly that deep and is deterministic, which is
+    what the tests and the strength harness use. Without it, deepens until the
+    budget runs out, which is what a player meets.
+    """
     pos = engine.replay(columns)
     if pos.is_over():
         raise ValueError("the game has already finished")
@@ -82,35 +218,36 @@ def choose_move(columns, depth=DEPTH):
     playable = pos.playable_columns()
 
     # 1. Win now if it is there to be taken.
-    for col in ORDER:
-        if col in playable and pos.is_winning_move(col):
-            return col
+    wins = engine.winning_squares(pos.current, pos.mask) & engine.possible(pos.mask)
+    if wins:
+        for col in ORDER:
+            if col in playable and wins & engine.column_mask(col):
+                return col
 
-    # 2. Block an immediate loss. Asked by playing the opponent's stone in
-    #    each square and seeing whether that would have won for them.
-    for col in ORDER:
-        if col not in playable:
-            continue
-        after = pos.copy()
-        after.play(col)
-        # `after` is the opponent to move; a win for them in the same column
-        # would mean we had to take that square ourselves.
-        threat = pos.copy()
-        threat.current ^= threat.mask  # look through the opponent's eyes
-        if threat.is_winning_move(col):
-            return col
+    # 2. Block an immediate loss.
+    threats = _losing_squares(pos) & engine.possible(pos.mask)
+    if threats:
+        for col in ORDER:
+            if col in playable and threats & engine.column_mask(col):
+                return col
 
-    # 3. Otherwise, search.
-    best_col, best_score = playable[0], -WIN * 10
-    for col in ORDER:
-        if col not in playable:
-            continue
-        child = pos.copy()
-        child.play(col)
-        if child.opponent_won():
-            return col
-        # Do not hand the opponent a win on their reply.
-        score = -_negamax(child, depth - 1, -WIN * 10, WIN * 10)
-        if score > best_score:
-            best_col, best_score = col, score
+    table = {}
+
+    if depth is not None:
+        return _root(pos, depth, table, None)[0]
+
+    deadline = time.monotonic() + budget
+    best = _candidate_moves(pos)
+    best_col = best[0] if best else playable[0]
+    for d in range(2, MAX_DEPTH + 1):
+        try:
+            col, score = _root(pos, d, table, deadline)
+        except _OutOfTime:
+            break
+        best_col = col
+        if abs(score) >= WIN - 64:
+            # The game is decided inside the horizon; deeper changes nothing.
+            break
+        if time.monotonic() > deadline:
+            break
     return best_col

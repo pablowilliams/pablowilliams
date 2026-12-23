@@ -192,3 +192,55 @@ def outcome(columns):
 
 def side_to_move(columns):
     return "red" if len(columns) % 2 == 0 else "yellow"
+
+
+def possible(mask):
+    """A bitboard of the squares that can be played right now."""
+    return (mask + BOTTOM) & BOARD
+
+
+def winning_squares(position, mask):
+    """Every empty square that would complete four for `position`.
+
+    The four directions are tested by shifting the board against itself, the
+    same trick `is_alignment` uses, but kept as a bitboard of squares rather
+    than collapsed to a yes or no. The search needs the squares: a threat the
+    opponent cannot answer is what decides a game of Connect Four, and
+    counting them is most of the evaluation.
+
+    Checked against a brute-force reference in the harness, because a subtle
+    shift error here would quietly weaken the bot rather than crash it.
+    """
+    # Vertical: three stacked, with the square above them.
+    r = (position << 1) & (position << 2) & (position << 3)
+
+    # Horizontal.
+    p = (position << 7) & (position << 14)
+    r |= p & (position << 21)
+    r |= p & (position >> 7)
+    p = (position >> 7) & (position >> 14)
+    r |= p & (position << 7)
+    r |= p & (position >> 21)
+
+    # Diagonal, bottom-left to top-right.
+    p = (position << 6) & (position << 12)
+    r |= p & (position << 18)
+    r |= p & (position >> 6)
+    p = (position >> 6) & (position >> 12)
+    r |= p & (position << 6)
+    r |= p & (position >> 18)
+
+    # Diagonal, top-left to bottom-right.
+    p = (position << 8) & (position << 16)
+    r |= p & (position << 24)
+    r |= p & (position >> 8)
+    p = (position >> 8) & (position >> 16)
+    r |= p & (position << 8)
+    r |= p & (position >> 24)
+
+    return r & BOARD & ~mask
+
+
+def column_of(bit):
+    """The column a single-bit square sits in."""
+    return bit.bit_length() // 7 if bit else 0
