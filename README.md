@@ -479,13 +479,13 @@ It is your move. You are red; pick a column above and the bot answers in yellow.
 | 1 | 2 | 3 | 4 | [5](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+5&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | 6 | [7](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+7&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 🔴 | 🟡 | 🔴 | 🟡 | ⚫ | 🟡 | ⚫ |
-| 🟡 | 🔴 | 🔴 | 🔴 | ⚫ | 🟡 | ⚫ |
-| 🔴 | 🟡 | 🟡 | 🟡 | ⚫ | 🔴 | ⚫ |
+| 🟡 | 🔴 | 🔴 | 🔴 | ⚫ | 🟡 | 🟡 |
+| 🔴 | 🟡 | 🟡 | 🟡 | ⚫ | 🔴 | 🔴 |
 | 🟡 | 🔴 | 🔴 | 🔴 | ⚫ | 🟡 | 🟡 |
 | 🔴 | 🔴 | 🟡 | 🟡 | ⚫ | 🔴 | 🔴 |
 | 🔴 | 🔴 | 🟡 | 🔴 | 🟡 | 🟡 | 🟡 |
 
-Moves so far, by column: 4, 4, 4, 4, 2, 3, 2, 6, 2, 2, 6, 5, 4, 4, 2, 6, 6, 6, 1, 2, 1, 1, 1, 3, 3, 3, 3, 1, 3, 6, 1, 7, 7, 7.
+Moves so far, by column: 4, 4, 4, 4, 2, 3, 2, 6, 2, 2, 6, 5, 4, 4, 2, 6, 6, 6, 1, 2, 1, 1, 1, 3, 3, 3, 3, 1, 3, 6, 1, 7, 7, 7, 7, 7.
 
 <!-- CONNECT FOUR:END -->
 
