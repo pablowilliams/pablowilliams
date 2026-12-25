@@ -45,6 +45,10 @@ jobs:
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
+          # How long the bot may think. The rest of the job costs about
+          # seventeen seconds whatever this is set to, so the wait a player
+          # notices grows much more slowly than this number.
+          CONNECT4_BUDGET: "20"
         run: python3 play.py
 
       - name: Commit and push

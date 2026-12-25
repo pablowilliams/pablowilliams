@@ -13,6 +13,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -136,7 +137,15 @@ def main():
     lines = ["@%s played column %d." % (actor, column + 1)]
 
     if result is None:
+        started = time.monotonic()
         reply = bot.choose_move(columns)
+        # Logged so the runner's real search depth is on the record, rather
+        # than inferred from a much faster development machine.
+        print(
+            "searched to depth %d in %.1fs (budget %.0fs)"
+            % (bot.last_depth, time.monotonic() - started, bot.BUDGET),
+            file=sys.stderr,
+        )
         columns = columns + [reply]
         lines.append("I played column %d." % (reply + 1))
         result = engine.outcome(columns)

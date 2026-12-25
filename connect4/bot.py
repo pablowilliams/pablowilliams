@@ -27,6 +27,7 @@ What makes this stronger than the first version:
     one.
 """
 
+import os
 import time
 
 import engine
@@ -43,8 +44,25 @@ INFINITY = WIN * 10
 
 # How long a move may take. This runs in a GitHub Actions job that somebody is
 # waiting on, so the ceiling is set by their patience, not by the hardware.
-BUDGET = 3.0
+#
+# Twenty seconds rather than three, because the thinking is the small part of
+# the wait: the job spends about seventeen seconds on checkout, Python, the
+# tests and the push whatever the bot does, so quadrupling the search roughly
+# doubles the wait instead of multiplying it.
+#
+# Do not expect much from raising it further. Each extra ply costs roughly
+# twice the time of the one before, and extra plies buy less than they look
+# like they should: measured over the same openings, three extra plies scored
+# 53% and six scored 65%. The returns are real but they diminish fast.
+#
+# Override with CONNECT4_BUDGET to tune it without touching the code.
+BUDGET = float(os.environ.get("CONNECT4_BUDGET", "20"))
 MAX_DEPTH = 42
+
+# The depth the last search actually finished, so the workflow log records
+# what the runner managed rather than leaving it to be guessed from a
+# developer's much faster laptop.
+last_depth = 0
 
 EXACT, LOWER, UPPER = 0, 1, 2
 
@@ -236,15 +254,18 @@ def choose_move(columns, depth=None, budget=BUDGET):
     if depth is not None:
         return _root(pos, depth, table, None)[0]
 
+    global last_depth
     deadline = time.monotonic() + budget
     best = _candidate_moves(pos)
     best_col = best[0] if best else playable[0]
+    last_depth = 0
     for d in range(2, MAX_DEPTH + 1):
         try:
             col, score = _root(pos, d, table, deadline)
         except _OutOfTime:
             break
         best_col = col
+        last_depth = d
         if abs(score) >= WIN - 64:
             # The game is decided inside the horizon; deeper changes nothing.
             break

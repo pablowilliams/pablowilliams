@@ -468,10 +468,9 @@ It is your move. The side to play is <!-- BEGIN TURN -->white<!-- END TURN -->.
 ### Connect Four
 
 Same idea, shorter game. Click a column number, submit the issue it
-pre-fills, and the bot answers in yellow. It deepens for three seconds with
-alpha-beta over bitboards and a transposition table, reaching about fifteen
-plies in the middlegame, and it is written in the standard library with no
-dependencies at all.
+pre-fills, and the bot answers in yellow. It deepens for twenty seconds with
+alpha-beta over bitboards and a transposition table, and it is written in the
+standard library with no dependencies at all.
 <!-- CONNECT FOUR:BEGIN -->
 
 No game running. You are red, and red goes first: pick a column to start.
