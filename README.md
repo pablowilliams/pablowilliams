@@ -481,11 +481,11 @@ It is your move. You are red; pick a column above and the bot answers in yellow.
 | ⚫ | 🟡 | ⚫ | 🟡 | ⚫ | ⚫ | ⚫ |
 | ⚫ | 🔴 | ⚫ | 🔴 | ⚫ | 🟡 | ⚫ |
 | ⚫ | 🟡 | ⚫ | 🟡 | ⚫ | 🔴 | ⚫ |
-| ⚫ | 🔴 | ⚫ | 🔴 | ⚫ | 🟡 | ⚫ |
-| ⚫ | 🔴 | ⚫ | 🟡 | ⚫ | 🔴 | ⚫ |
+| 🟡 | 🔴 | ⚫ | 🔴 | ⚫ | 🟡 | ⚫ |
+| 🔴 | 🔴 | ⚫ | 🟡 | ⚫ | 🔴 | ⚫ |
 | 🔴 | 🔴 | 🟡 | 🔴 | 🟡 | 🟡 | ⚫ |
 
-Moves so far, by column: 4, 4, 4, 4, 2, 3, 2, 6, 2, 2, 6, 5, 4, 4, 2, 6, 6, 6, 1, 2.
+Moves so far, by column: 4, 4, 4, 4, 2, 3, 2, 6, 2, 2, 6, 5, 4, 4, 2, 6, 6, 6, 1, 2, 1, 1.
 
 <!-- CONNECT FOUR:END -->
 
