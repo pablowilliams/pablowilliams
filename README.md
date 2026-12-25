@@ -136,7 +136,7 @@ philosophy: >
 ### 🛡️ Touchstone
 
 <a href="https://github.com/pablowilliams/touchstone">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=pablowilliams&repo=touchstone&theme=tokyonight&hide_border=true&bg_color=1a1b27&title_color=70a5fd&icon_color=bf91f3" alt="touchstone" />
+  <img src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/cards/touchstone.svg" width="400" alt="touchstone" />
 </a>
 
 <p>An AI assistant that refuses to state unverified numbers. Blocked <b>59 of 59</b> adversarial attempts and produced <b>0 unsupported claims across 146 questions</b>.</p>
@@ -153,7 +153,7 @@ philosophy: >
 ### 📑 Longstop
 
 <a href="https://github.com/pablowilliams/longstop">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=pablowilliams&repo=longstop&theme=tokyonight&hide_border=true&bg_color=1a1b27&title_color=70a5fd&icon_color=bf91f3" alt="longstop" />
+  <img src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/cards/longstop.svg" width="400" alt="longstop" />
 </a>
 
 <p>Finds failed mergers in SEC filings. Produced a <b>10,051-deal dataset</b>; of 437 ambiguous filings, <b>216 turned out to be unrelated contracts</b>.</p>
@@ -172,7 +172,7 @@ philosophy: >
 ### 📊 Stratum Analytics
 
 <a href="https://github.com/pablowilliams/stratum-analytics">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=pablowilliams&repo=stratum-analytics&theme=tokyonight&hide_border=true&bg_color=1a1b27&title_color=70a5fd&icon_color=bf91f3" alt="stratum-analytics" />
+  <img src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/cards/stratum-analytics.svg" width="400" alt="stratum-analytics" />
 </a>
 
 <p>Risk reporting for a family office. Caught <b>16 of 16 planted trade errors</b> with <b>0 false alarms</b>.</p>
@@ -194,7 +194,7 @@ philosophy: >
 ### 📡 SignalOps
 
 <a href="https://github.com/pablowilliams/signalops">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=pablowilliams&repo=signalops&theme=tokyonight&hide_border=true&bg_color=1a1b27&title_color=70a5fd&icon_color=bf91f3" alt="signalops" />
+  <img src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/cards/signalops.svg" width="400" alt="signalops" />
 </a>
 
 <p>Detects data incidents before dashboards drift. <b>87.9% precision, 93.5% recall</b>; cut false-positive episodes from <b>111 to 4</b>.</p>
@@ -212,7 +212,7 @@ philosophy: >
 ### 🚢 PipelinePulse
 
 <a href="https://github.com/pablowilliams/pipelinepulse">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=pablowilliams&repo=pipelinepulse&theme=tokyonight&hide_border=true&bg_color=1a1b27&title_color=70a5fd&icon_color=bf91f3" alt="pipelinepulse" />
+  <img src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/cards/pipelinepulse.svg" width="400" alt="pipelinepulse" />
 </a>
 
 <p>Measures how quickly engineering teams ship code. <b>14 of 14 regressions caught</b>, 0 false alarms, <b>98.1% test coverage</b>.</p>
@@ -228,7 +228,7 @@ philosophy: >
 ### 💱 Coinlark
 
 <a href="https://github.com/pablowilliams/coinlark">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=pablowilliams&repo=coinlark&theme=tokyonight&hide_border=true&bg_color=1a1b27&title_color=70a5fd&icon_color=bf91f3" alt="coinlark" />
+  <img src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/cards/coinlark.svg" width="400" alt="coinlark" />
 </a>
 
 <p>Multi-currency money app. <b>0 pennies lost over 1M splits</b>; renders a <b>100k-row feed in 39 ms</b>.</p>
@@ -246,7 +246,7 @@ philosophy: >
 ### 📈 Calibration-Optimised Equity Outperformance
 
 <a href="https://github.com/pablowilliams/calibration-portfolio">
-  <img src="https://github-readme-stats.vercel.app/api/pin/?username=pablowilliams&repo=calibration-portfolio&theme=tokyonight&hide_border=true&bg_color=1a1b27&title_color=70a5fd&icon_color=bf91f3" alt="calibration-portfolio" />
+  <img src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/cards/calibration-portfolio.svg" width="400" alt="calibration-portfolio" />
 </a>
 
 <p>Tests whether calibrated probabilities trade better than raw model scores. Across <b>457 stocks (2021&ndash;2024)</b> the calibrated model returned <b>68.1% vs 63.4%</b> &mdash; a gap <b>not significant</b> on a paired t-test (p&nbsp;=&nbsp;0.29).</p>

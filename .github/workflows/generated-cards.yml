@@ -1,9 +1,11 @@
-# Draws the contribution activity graph and commits it.
+# Draws the activity graph and the repository cards, and commits them.
 #
-# It exists because the two hotlinked cards it replaced began returning
-# HTTP 402 when their host ran out of quota. Generating the picture here means
-# the profile cannot be broken by somebody else's billing.
-name: Activity graph
+# Three hotlinked card services have now failed on this profile: two went to
+# HTTP 402 when their host ran out of quota, and github-readme-stats went to
+# 503 DEPLOYMENT_PAUSED, which broke seven images at once. Drawing the
+# pictures here means the profile cannot be taken down by somebody else's
+# hosting.
+name: Generated cards
 
 on:
   schedule:
@@ -12,7 +14,8 @@ on:
   push:
     paths:
       - "scripts/activity_graph.py"
-      - ".github/workflows/activity-graph.yml"
+      - "scripts/repo_cards.py"
+      - ".github/workflows/generated-cards.yml"
 
 concurrency:
   group: profile-main-push
@@ -32,21 +35,29 @@ jobs:
 
       - name: Test the drawing, which needs no network
         working-directory: scripts
-        run: python3 -m unittest test_activity_graph -v
+        run: |
+          python3 -m unittest test_activity_graph -v
+          python3 -m unittest test_repo_cards -v
 
-      - name: Draw it
+      - name: Draw the activity graph
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
         run: python3 scripts/activity_graph.py
 
+      - name: Draw the repository cards
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python3 scripts/repo_cards.py
+
       - name: Commit and push
         run: |
           git config --global user.name  "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add activity-graph.svg
+          git add activity-graph.svg cards
           git diff --staged --quiet && exit 0
-          git commit -m "chore: redraw the activity graph"
+          git commit -m "chore: redraw the generated cards"
           for i in 1 2 3; do
             git push && exit 0
             git pull --rebase --autostash origin main
