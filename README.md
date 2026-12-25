@@ -474,18 +474,20 @@ plies in the middlegame, and it is written in the standard library with no
 dependencies at all.
 <!-- CONNECT FOUR:BEGIN -->
 
-It is your move. You are red; pick a column above and the bot answers in yellow.
+Red wins. Open a new game below to play again.
 
-| 1 | 2 | 3 | 4 | [5](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+5&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | 6 | 7 |
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | 🔴 | 🟡 | 🔴 | 🟡 | ⚫ | 🟡 | 🔴 |
 | 🟡 | 🔴 | 🔴 | 🔴 | ⚫ | 🟡 | 🟡 |
 | 🔴 | 🟡 | 🟡 | 🟡 | ⚫ | 🔴 | 🔴 |
-| 🟡 | 🔴 | 🔴 | 🔴 | ⚫ | 🟡 | 🟡 |
+| 🟡 | 🟥 | 🟥 | 🟥 | 🟥 | 🟡 | 🟡 |
 | 🔴 | 🔴 | 🟡 | 🟡 | 🟡 | 🔴 | 🔴 |
 | 🔴 | 🔴 | 🟡 | 🔴 | 🟡 | 🟡 | 🟡 |
 
-Moves so far, by column: 4, 4, 4, 4, 2, 3, 2, 6, 2, 2, 6, 5, 4, 4, 2, 6, 6, 6, 1, 2, 1, 1, 1, 3, 3, 3, 3, 1, 3, 6, 1, 7, 7, 7, 7, 7, 7, 5.
+Moves so far, by column: 4, 4, 4, 4, 2, 3, 2, 6, 2, 2, 6, 5, 4, 4, 2, 6, 6, 6, 1, 2, 1, 1, 1, 3, 3, 3, 3, 1, 3, 6, 1, 7, 7, 7, 7, 7, 7, 5, 5.
+
+[Start a new game](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+New+game&body=Just+submit+this+issue+to+clear+the+board.)
 
 <!-- CONNECT FOUR:END -->
 
