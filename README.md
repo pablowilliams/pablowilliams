@@ -476,16 +476,16 @@ dependencies at all.
 
 It is your move. You are red; pick a column above and the bot answers in yellow.
 
-| [1](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+1&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [2](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+2&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [3](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+3&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [4](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+4&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [5](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+5&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [6](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+6&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [7](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+7&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) |
+| [1](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+1&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [2](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+2&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [3](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+3&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | 4 | [5](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+5&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [6](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+6&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) | [7](https://github.com/pablowilliams/pablowilliams/issues/new?title=Connect+Four%3A+Column+7&body=Just+submit+this+issue.+The+bot+plays+its+reply+and+closes+it.) |
 |:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
-| ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
+| ⚫ | ⚫ | ⚫ | 🟡 | ⚫ | ⚫ | ⚫ |
+| ⚫ | ⚫ | ⚫ | 🔴 | ⚫ | ⚫ | ⚫ |
 | ⚫ | 🟡 | ⚫ | 🟡 | ⚫ | ⚫ | ⚫ |
 | ⚫ | 🔴 | ⚫ | 🔴 | ⚫ | ⚫ | ⚫ |
 | ⚫ | 🔴 | ⚫ | 🟡 | ⚫ | 🔴 | ⚫ |
 | ⚫ | 🔴 | 🟡 | 🔴 | 🟡 | 🟡 | ⚫ |
 
-Moves so far, by column: 4, 4, 4, 4, 2, 3, 2, 6, 2, 2, 6, 5.
+Moves so far, by column: 4, 4, 4, 4, 2, 3, 2, 6, 2, 2, 6, 5, 4, 4.
 
 <!-- CONNECT FOUR:END -->
 
