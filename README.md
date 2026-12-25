@@ -469,8 +469,9 @@ It is your move. The side to play is <!-- BEGIN TURN -->white<!-- END TURN -->.
 
 Same idea, shorter game. Click a column number, submit the issue it
 pre-fills, and the bot answers in yellow. It deepens for twenty seconds with
-alpha-beta over bitboards and a transposition table, and it is written in the
-standard library with no dependencies at all.
+alpha-beta over bitboards and a transposition table, which gets it fifteen
+plies deep on the hosted runner, and it is written in the standard library
+with no dependencies at all.
 <!-- CONNECT FOUR:BEGIN -->
 
 It is your move. You are red; pick a column above and the bot answers in yellow.
