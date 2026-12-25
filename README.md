@@ -375,27 +375,14 @@ philosophy: >
   </a>
 </div>
 
-<!--
-  Disabled on 14 December 2026: both of these Vercel apps return HTTP 402
-  (over quota) for every username, so they render as broken images. Delete
-  this comment wrapper to switch them back on once the services recover.
-
 <div align="center">
-  <a href="https://github.com/ryo-ma/github-profile-trophy">
-    <img src="https://github-profile-trophy.vercel.app/?username=pablowilliams&theme=tokyonight&no-frame=true&no-bg=true&column=7&margin-w=10&margin-h=10" alt="Trophies" />
-  </a>
+  <img src="https://raw.githubusercontent.com/pablowilliams/pablowilliams/main/activity-graph.svg" alt="Contribution activity over the past year" width="880" />
 </div>
--->
 
-<!--
-  Disabled on 14 December 2026: both of these Vercel apps return HTTP 402
-  (over quota) for every username, so they render as broken images. Delete
-  this comment wrapper to switch them back on once the services recover.
-
-<div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=pablowilliams&theme=tokyo-night&hide_border=true&bg_color=1a1b27&color=70a5fd&line=bf91f3&point=ffffff&area=true&area_color=bf91f30a" alt="Activity graph" />
-</div>
--->
+<sub>This one is drawn by <code>scripts/activity_graph.py</code> and committed to the
+repository, not fetched from anywhere. It replaced two hotlinked cards that began
+returning HTTP 402 when their host ran out of quota, which is what hotlinking a
+picture onto a profile eventually buys you.</sub>
 
 ---
 
