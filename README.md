@@ -482,10 +482,10 @@ It is your move. You are red; pick a column above and the bot answers in yellow.
 | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ | ⚫ |
 | ⚫ | ⚫ | ⚫ | 🟡 | ⚫ | ⚫ | ⚫ |
 | ⚫ | ⚫ | ⚫ | 🔴 | ⚫ | ⚫ | ⚫ |
-| ⚫ | ⚫ | ⚫ | 🟡 | ⚫ | ⚫ | ⚫ |
-| ⚫ | 🔴 | 🟡 | 🔴 | ⚫ | ⚫ | ⚫ |
+| ⚫ | 🔴 | ⚫ | 🟡 | ⚫ | ⚫ | ⚫ |
+| ⚫ | 🔴 | 🟡 | 🔴 | ⚫ | 🟡 | ⚫ |
 
-Moves so far, by column: 4, 4, 4, 4, 2, 3.
+Moves so far, by column: 4, 4, 4, 4, 2, 3, 2, 6.
 
 <!-- CONNECT FOUR:END -->
 
